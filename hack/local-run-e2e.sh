@@ -7,9 +7,9 @@ TOOLS_DIR="${PROJECT_ROOT}/hack/bin"
 export PATH="${TOOLS_DIR}:${PATH}"
 
 KIND_VERSION=v0.33.0
-KIND_NODE_IMAGE="kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed"
+KIND_NODE_IMAGE="kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5"
 KREW_VERSION=v0.4.5
-KUBECTL_VERSION=v1.36.4
+KUBECTL_VERSION=v1.37.4
 
 export KUBEBUILDER_CONTROLPLANE_STOP_TIMEOUT=120s
 
@@ -84,8 +84,8 @@ kind get kubeconfig --name ${KIND_CLUSTER_NAME} > /tmp/kind-hnc-config
 export KUBECONFIG=/tmp/kind-hnc-config
 export HNC_REPAIR=${HNC_REPAIR:-${PROJECT_ROOT}/manifests/hrq.yaml}
 KUBELET_VERSION=$(kubectl get nodes -o jsonpath='{.items[0].status.nodeInfo.kubeletVersion}')
-if [[ "${KUBELET_VERSION}" != v1.36.* ]]; then
-	echo "Expected Kubernetes 1.36, got ${KUBELET_VERSION}" >&2
+if [[ "${KUBELET_VERSION}" != v1.37.* ]]; then
+	echo "Expected Kubernetes 1.37, got ${KUBELET_VERSION}" >&2
 	exit 1
 fi
 echo "Running against Kubernetes ${KUBELET_VERSION}"
